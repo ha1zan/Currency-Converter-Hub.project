@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter Hub</title>
+  <link rel="icon" type="image/svg+xml" href="favicon (1).svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon (1).svg">
+  <link rel="stylesheet" href="style (4).css">
+</head>
+<body>
+  <main class="card">
+    <p class="brand"><svg class="logo" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+        <rect x="7" y="7" width="54" height="54" rx="12" fill="#141413"/>
+        <rect x="3" y="3" width="54" height="54" rx="12" fill="#DFF6A8" stroke="#141413" stroke-width="4"/>
+        <g fill="none" stroke="#141413" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 22H45M38 15L45 22L38 29"/>
+          <path d="M47 38H15M22 31L15 38L22 45"/>
+        </g>
+      </svg>Currency Converter Hub</p>
+    <h1>Перевод валют</h1>
+
+    <form id="converter-form">
+      <label for="amount">Сумма для обмена</label>
+      <input type="number" id="amount" min="0" step="0.01" value="100" required>
+
+      <div class="pair">
+        <div class="field">
+          <label for="from">Отдаю</label>
+          <select id="from"></select>
+        </div>
+        <div class="field">
+          <label for="to">Получаю</label>
+          <select id="to"></select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Рассчитать курс</button>
+    </form>
+
+    <div class="result">
+      <span class="result-label">Результат расчёта</span>
+      <p id="result">Загрузка курса...</p>
+    </div>
+
+    <div class="info">
+      <p id="rate-info"></p>
+      <p id="error" class="error hidden"></p>
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+    </div>
+  </main>
+
+  <script src="script (5).js"></script>
+</body>
+</html>

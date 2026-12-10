@@ -1,0 +1,239 @@
+:root {
+  --bg: #F3F1EB;
+  --card: #FEFDFA;
+  --ink: #141413;
+  --lime: #DFF6A8;
+  --green: #68C06A;
+  --muted: #A6A29F;
+  --note: #77736C;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  background-color: var(--bg);
+  background-image: radial-gradient(#cfccc3 1px, transparent 1.3px);
+  background-size: 16px 16px;
+  font-family: "Space Grotesk", "Noto Sans", "Open Sans", sans-serif;
+  color: var(--ink);
+}
+
+/* карточка */
+.card {
+  width: 100%;
+  max-width: 460px;
+  min-height: 526px;
+  padding: 19px 28px 16px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.logo {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+h1 {
+  font-family: "Noto Sans", "Open Sans", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  margin-bottom: 43px;
+}
+
+/* форма */
+label {
+  display: block;
+  height: 14px;
+  margin-bottom: 6px;
+  font-family: "Noto Sans", "Open Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  height: 49px;
+  padding: 0 15px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-family: "Space Grotesk", "Noto Sans", "Open Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+}
+
+select {
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 3px var(--lime);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-top: 24px;
+  background: var(--lime);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: "Noto Sans", "Open Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* результат */
+.result {
+  min-height: 85px;
+  margin-top: 23px;
+  padding: 18px 19px 19px;
+  background: var(--ink);
+  border-radius: 12px;
+}
+
+.result-label {
+  display: block;
+  height: 14px;
+  font-family: "Noto Sans", "Open Sans", sans-serif;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#result {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+
+/* курс, ошибка и источник данных */
+.info {
+  margin-top: 14px;
+  font-family: "Noto Sans", "Open Sans", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--note);
+}
+
+.info a {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--note);
+}
+
+.error {
+  color: #B3261E;
+}
+
+.hidden {
+  display: none;
+}
+
+/* телефон */
+@media (max-width: 600px) {
+  body {
+    align-items: flex-start;
+    padding: 25px 11px;
+  }
+
+  .card {
+    min-height: 628px;
+    padding: 16px 16px 16px;
+  }
+
+  h1 {
+    font-size: 26px;
+    line-height: 31px;
+    margin-bottom: 36px;
+  }
+
+  input,
+  select {
+    height: 50px;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .btn {
+    margin-top: 22px;
+  }
+
+  .result {
+    margin-top: 21px;
+  }
+}
