@@ -1,12 +1,6 @@
-// API: open.er-api.com (ключ не нужен). Курсы приходят относительно USD.
 const API_URL = "https://open.er-api.com/v6/latest/USD";
-
-// API обновляет курсы раз в сутки и ограничивает частые запросы,
-// поэтому ответ хранится в localStorage один час
 const CACHE_KEY = "rates-cache";
 const CACHE_TIME = 60 * 60 * 1000;
-
-// короткие русские названия популярных валют
 const NAMES = {
   USD: "Доллар", EUR: "Евро", RUB: "Рубль", KGS: "Сом", KZT: "Тенге",
   GBP: "Фунт", CNY: "Юань", JPY: "Иена", TRY: "Лира", UZS: "Сум",
@@ -21,7 +15,7 @@ const resultEl = document.getElementById("result");
 const rateInfoEl = document.getElementById("rate-info");
 const errorEl = document.getElementById("error");
 
-let ratesData = null; // последний полученный ответ API
+let ratesData = null; 
 
 function currencyName(code) {
   if (NAMES[code]) return NAMES[code];
@@ -29,7 +23,6 @@ function currencyName(code) {
     const name = new Intl.DisplayNames(["ru"], { type: "currency" }).of(code);
     if (name && name !== code) return name.charAt(0).toUpperCase() + name.slice(1);
   } catch (e) {
-    // старый браузер — покажем просто код
   }
   return "";
 }
@@ -41,8 +34,6 @@ function readCache() {
     return null;
   }
 }
-
-// получаем курсы: из кэша или из API
 async function getRates() {
   const saved = readCache();
   if (saved && Date.now() - saved.time < CACHE_TIME) return saved.data;
@@ -57,11 +48,10 @@ async function getRates() {
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), data: data }));
     } catch (e) {
-      // кэш не сохранился — не страшно
     }
     return data;
   } catch (err) {
-    if (saved) return saved.data; // нет сети — берём старые курсы
+    if (saved) return saved.data;
     throw err;
   }
 }
@@ -87,7 +77,7 @@ async function loadCurrencies() {
     fillSelect(fromSelect, codes, "USD");
     fillSelect(toSelect, codes, "EUR");
 
-    calculate(); // сразу показываем результат для 100 USD
+    calculate();
   } catch (e) {
     resultEl.textContent = "—";
     showError("Не удалось загрузить курсы валют.");
@@ -95,7 +85,6 @@ async function loadCurrencies() {
   }
 }
 
-// --- Конвертация ---
 async function calculate() {
   clearError();
 
@@ -117,8 +106,6 @@ async function calculate() {
 
     const rates = ratesData.rates;
     if (!rates[from] || !rates[to]) throw new Error("Неизвестная валюта");
-
-    // сначала переводим в USD, потом в нужную валюту
     const rate = rates[to] / rates[from];
     const result = amount * rate;
 
